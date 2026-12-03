@@ -1,0 +1,44 @@
+[tool.poetry]
+name = "apiguard"
+version = "1.0.0"
+description = "CLI for secure LLM API key management"
+authors = ["Undeadguy"]
+readme = "README.md"
+license = "GPL-3.0-or-later"
+packages = [{include = "apiguard", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+typer = {extras = ["all"], version = "^0.15.0"}
+tomli-w = "^1.1.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+pytest-cov = "^6.0.0"
+mypy = "^1.11.0"
+ruff = "^0.6.0"
+
+[tool.poetry.scripts]
+apiguard = "apiguard.cli:app"
+apd = "apiguard.cli:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
